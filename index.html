@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify"></i>
+                <span>Spotify</span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active"><i class="fas fa-home"></i> <span>Home</span></li>
+                    <li id="sidebar-search"><i class="fas fa-search"></i> <span>Search</span></li>
+                    <li id="library"><i class="fas fa-book"></i> <span>Your Library</span></li>
+                </ul>
+            </nav>
+            <div class="playlist-section">
+                <div class="create-playlist">
+                    <i class="fas fa-plus-square"></i> <span>Create Playlist</span>
+                </div>
+                <div class="liked-songs">
+                    <i class="fas fa-heart"></i> <span>Liked Songs</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="nav-arrows">
+                    <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="user-profile">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="search-input" placeholder="What do you want to listen to?">
+                    </div>
+                    <button class="upgrade-btn">Explore Premium</button>
+                    <div class="profile-icon"><i class="fas fa-user"></i></div>
+                </div>
+            </header>
+
+            <div class="content">
+                <h2>Good evening</h2>
+                <div class="songs-grid" id="songs-grid">
+                    <!-- Songs will be dynamically added here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Player -->
+    <footer class="player-bar">
+        <div class="now-playing">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=50&h=50&fit=crop" id="current-cover" alt="Album Art">
+            <div class="track-info">
+                <h4 id="current-title">Select a song</h4>
+                <p id="current-artist">-</p>
+            </div>
+            <i class="far fa-heart heart-icon"></i>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <i class="fas fa-random control-icon"></i>
+                <i class="fas fa-step-backward control-icon" id="prev-btn"></i>
+                <div class="play-pause-btn" id="play-btn">
+                    <i class="fas fa-play"></i>
+                </div>
+                <i class="fas fa-step-forward control-icon" id="next-btn"></i>
+                <i class="fas fa-redo control-icon"></i>
+            </div>
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <div class="progress-bar-wrapper" id="progress-wrapper">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="volume-controls">
+            <i class="fas fa-microphone control-icon"></i>
+            <i class="fas fa-list control-icon"></i>
+            <i class="fas fa-desktop control-icon"></i>
+            <i class="fas fa-volume-up control-icon" id="mute-btn"></i>
+            <div class="volume-bar-wrapper" id="volume-wrapper">
+                <div class="volume-bar" id="volume-bar"></div>
+            </div>
+        </div>
+    </footer>
+
+    <audio id="audio"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
